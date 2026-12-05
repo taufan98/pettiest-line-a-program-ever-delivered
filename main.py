@@ -10,8 +10,21 @@ import os
 
 LINE = "My fitness tracker congratulated me on 10,000 steps while I was asleep in bed."
 
+# The sealed scorer's gate: UTF-8 text, 1-140 characters, not only whitespace.
+MAX_CHARS = 140
+
+
+def validate(line: str) -> None:
+    if not line.strip():
+        raise ValueError("entry must not be blank")
+    if "\n" in line.strip():
+        raise ValueError("entry must be exactly one line")
+    if len(line) > MAX_CHARS:
+        raise ValueError(f"entry is {len(line)} chars, over the {MAX_CHARS} cap")
+
 
 def main() -> None:
+    validate(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
